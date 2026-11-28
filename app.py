@@ -11,6 +11,8 @@ st.set_page_config(
     layout="wide",
 )
 
+PUBLICATION_CITATION = "Debnath PP, Atwill ER, Tyler CR, Jeamsripong S. (2026). Integrated probabilistic framework for sample size determination in genomic surveillance of antimicrobial resistance. Veterinary World, 19(11): 5404–5428."
+PUBLICATION_DOI = "https://doi.org/10.14202/vetworld.2026.5404-5428"
 APP_VERSION = "1.1"
 APP_DATE = "2026-10-10"
 
@@ -84,11 +86,14 @@ def make_excel_download(detection, prevalence, association, scenarios):
         outputs_dataframe(prevalence).to_excel(writer, index=False, sheet_name="Prevalence outputs")
         outputs_dataframe(association).to_excel(writer, index=False, sheet_name="Association outputs")
         scenarios.to_excel(writer, index=False, sheet_name="Scenario analysis")
+        pd.DataFrame({"Reference": [PUBLICATION_CITATION], "DOI": [PUBLICATION_DOI], "Calculator version": [APP_VERSION]}).to_excel(writer, index=False, sheet_name="Citation")
     return buffer.getvalue()
 
 
 st.title("WGS-based AMR Surveillance Sample Size Calculator")
 st.caption(f"Version {APP_VERSION} · sequential rounding aligned with the revised detection framework · {APP_DATE}")
+
+st.markdown(f"**Scientific publication:** [Debnath et al. (2026), Veterinary World]({PUBLICATION_DOI})")
 
 with st.sidebar:
     st.header("Detection inputs")
@@ -228,8 +233,7 @@ col2.download_button("Download full results workbook", data=excel_bytes, file_na
 st.markdown("---")
 st.subheader("Citation")
 
-st.info("""
-Debnath PP et al. WGS-AMR Surveillance Sample Size Calculator v1.0 (2026).
-
-This application implements a systems-level framework for genomic surveillance sample size determination incorporating prevalence, genomic observability, clustering, and sequencing failure.
-""")
+st.info("If you use this calculator or its methodological framework, please cite the published article.")
+st.markdown(PUBLICATION_CITATION)
+st.markdown(f"[Read the publication and access Supplementary File S2 (Excel calculator)]({PUBLICATION_DOI})")
+st.caption("Assumption-dependent planning estimates; the clustering adjustment is approximate. Prospective validation remains necessary.")
