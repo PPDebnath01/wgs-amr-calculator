@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this calculator, please cite the associated scientific publication."
+title: "WGS-AMR Surveillance Sample Size Calculator"
+type: software
+authors:
+  - name: "WGS-AMR Surveillance Sample Size Calculator project"
+version: "1.1"
+repository-code: "https://github.com/PPDebnath01/wgs-amr-calculator"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Debnath
+      given-names: Partho Pratim
+    - family-names: Atwill
+      given-names: Edward R.
+    - family-names: Tyler
+      given-names: Charles R.
+    - family-names: Jeamsripong
+      given-names: Saharuetai
+  title: "Integrated probabilistic framework for sample size determination in genomic surveillance of antimicrobial resistance"
+  journal: "Veterinary World"
+  year: 2026
+  volume: 19
+  issue: 11
+  start: 5404
+  end: 5428
+  doi: "10.14202/vetworld.2026.5404-5428"
